@@ -12,6 +12,15 @@ select CAN instead. The SD, RS485 and CAN peripherals are not configured.
 The display panel handle must be reset and initialized by the application
 before use. This board requires ESP-IDF 5.4 or later and octal PSRAM.
 
+## BOOT button
+
+The [schematic](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-4.3/ESP32-S3-Touch-LCD-4.3-Sch.pdf)
+shows BOOT on GPIO0. The [LCD pin table](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3)
+assigns the same pin to G3 (green data bit 3). This board definition keeps
+GPIO0 assigned to the RGB panel, so devtool receives no BOOT button events.
+Use BOOT for download mode at reset. Testing it as a GPIO input requires
+leaving the RGB panel uninitialized.
+
 ## Flash size
 
 The tested non-touch board booted with ESP-IDF 6.1 after changing the image

@@ -9,6 +9,8 @@ dependencies:
     path: ../../../elecrow_boards
   lilygo_boards:
     path: ../../../lilygo_boards
+  waveshare_boards:
+    path: ../../../waveshare_boards
   unexpected_maker_boards:
     path: ../../../unexpected_maker_boards
   embr-bmgr-console:

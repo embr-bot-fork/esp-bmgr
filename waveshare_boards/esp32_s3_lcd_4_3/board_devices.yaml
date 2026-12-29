@@ -6,7 +6,6 @@ devices:
     chip: ch422g
     dependencies:
       idf: ">=5.4"
-      espressif/esp32_io_expander: "^2.0.0"
     config:
       max_pins: 8
       # EXIO1 touch reset, EXIO2 backlight, EXIO3 LCD reset,

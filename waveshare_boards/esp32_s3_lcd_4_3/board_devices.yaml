@@ -30,7 +30,7 @@ devices:
       rgb_panel_config:
         clk_src: LCD_CLK_SRC_PLL160M
         data_width: 16
-        num_fbs: 1
+        num_fbs: 0  # Let double_fb select one or two buffers.
         bounce_buffer_size_px: 8000
         de_gpio_num: 5
         pclk_gpio_num: 7
@@ -53,3 +53,4 @@ devices:
             pclk_active_neg: true
         flags:
           fb_in_psram: true
+          double_fb: (CONFIG_WAVESHARE_NUM_FBS == 2)

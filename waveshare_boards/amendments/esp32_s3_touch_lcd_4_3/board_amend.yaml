@@ -1,3 +1,4 @@
 apply:
   - ../../esp32_s3_lcd_4_3/board_devices.yaml
   - ../../esp32_s3_lcd_4_3/board_peripherals.yaml
+  - ../../esp32_s3_lcd_4_3/Kconfig.projbuild

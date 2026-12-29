@@ -153,12 +153,13 @@ esp_err_t init(const char* name, lv_display_t** disp_out)
 #if CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_RGB_SUPPORT
     if(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_RGB)
     {
+        const esp_lcd_rgb_panel_config_t& panel = lcd_cfg->sub_cfg.rgb.panel_config;
         lvgl_port_display_rgb_cfg_t rgb_cfg
         {
             .flags
             {
-                .bb_mode = lcd_cfg->sub_cfg.rgb.panel_config.bounce_buffer_size_px > 0,
-                .avoid_tearing = lcd_cfg->sub_cfg.rgb.panel_config.num_fbs > 1,
+                .bb_mode = panel.bounce_buffer_size_px > 0,
+                .avoid_tearing = panel.num_fbs > 1 || panel.flags.double_fb,
             },
         };
         disp_cfg.flags.direct_mode = rgb_cfg.flags.avoid_tearing;

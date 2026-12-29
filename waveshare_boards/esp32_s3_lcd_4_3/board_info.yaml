@@ -1,0 +1,4 @@
+board: esp32_s3_lcd_4_3
+chip: esp32s3
+description: Waveshare ESP32-S3-LCD-4.3 (non-touch)
+manufacturer: Waveshare

@@ -1,0 +1,24 @@
+menu "Waveshare 4.3"
+
+    choice WAVESHARE_RGB_FRAME_BUFFERS
+        prompt "Buffer mode"
+        default WAVESHARE_RGB_DOUBLE_BUFFER
+        help
+            Each 800 x 480 RGB565 panel buffer uses 750 KiB of PSRAM.
+            The application must synchronize swaps with display refresh
+            to prevent tearing.
+
+        config WAVESHARE_RGB_SINGLE_BUFFER
+            bool "One frame buffer"
+
+        config WAVESHARE_RGB_DOUBLE_BUFFER
+            bool "Two frame buffers"
+    endchoice
+
+    # A disabled boolean has no C macro. Always emit a numeric value for the panel.
+    config WAVESHARE_NUM_FBS
+        int
+        default 1 if WAVESHARE_RGB_SINGLE_BUFFER
+        default 2
+
+endmenu

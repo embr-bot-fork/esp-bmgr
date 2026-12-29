@@ -1,0 +1,25 @@
+# Touch SKU 25948. See the Waveshare product documentation:
+# https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3
+devices:
+  # Filled by the board amendment, in initialization order.
+  - name: gpio_expander
+  - name: display_lcd
+
+  - name: lcd_touch
+    chip: gt911
+    type: lcd_touch
+    sub_type: i2c
+    version: default
+    depends_on: gpio_expander
+    dependencies:
+      espressif/esp_lcd_touch_gt911: "*"
+    config:
+      io_i2c_config:
+        lcd_cmd_bits: 16
+      touch_config:
+        x_max: 800
+        y_max: 480
+        int_gpio_num: 4
+    peripherals:
+      - i2c_name: i2c_master
+        i2c_addr: [0xBA, 0x28]  # Board Manager uses 8-bit addresses

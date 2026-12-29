@@ -3,7 +3,8 @@
 Select `esp32_s3_lcd_4_3` with ESP Board Manager. This definition targets
 the non-touch ESP32-S3-LCD-4.3 (SKU 30493), not the 4.3B or 4.3C boards.
 It configures the RGB565 display, shared I2C bus and CH422G display controls.
-The touch version is not configured.
+For touch input, select the [GT911 profile](../esp32_s3_touch_lcd_4_3/README.md).
+The tested touch board also carries the `ESP32-S3-LCD-4.3` rear label.
 
 The CH422G initializes its outputs high before board defaults are applied.
 EXIO5 is then set low to select USB. Applications using CAN must explicitly
@@ -23,7 +24,7 @@ leaving the RGB panel uninitialized.
 
 ## Flash size
 
-The tested non-touch board booted with ESP-IDF 6.1 after changing the image
+The tested board booted with ESP-IDF 6.1 after changing the image
 flash size from 16 MB to **8 MB**. The [board defaults](sdkconfig.defaults.board)
 set `CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y`.
 

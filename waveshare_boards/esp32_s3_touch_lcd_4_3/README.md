@@ -1,7 +1,10 @@
 # Waveshare ESP32-S3-Touch-LCD-4.3
 
-Experimental profile for the [original 4.3-inch touch model](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3)
+Profile for the [original 4.3-inch touch model](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3)
 with GT911, 800×480 RGB display and 8 MB flash. Excludes 4.3B and 4.3C.
+
+Touch input worked in devtool under ESP-IDF 6.1 on an 8 MB board marked
+`ESP32-S3-LCD-4.3` on the back. The rear label alone does not rule out touch.
 
 In `test/devtool`, select the board and rebuild:
 

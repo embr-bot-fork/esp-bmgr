@@ -1,0 +1,10 @@
+# https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3
+peripherals:
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 8
+        scl: 9

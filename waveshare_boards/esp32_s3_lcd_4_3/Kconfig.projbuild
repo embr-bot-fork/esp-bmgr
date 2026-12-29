@@ -1,5 +1,5 @@
 choice WAVESHARE_RGB_FRAME_BUFFERS
-    prompt "Waveshare 4.3 RGB frame buffers"
+    prompt "Waveshare 4.3"
     default WAVESHARE_RGB_DOUBLE_BUFFER
     help
         Each 800 x 480 RGB565 panel buffer uses 750 KiB of PSRAM.

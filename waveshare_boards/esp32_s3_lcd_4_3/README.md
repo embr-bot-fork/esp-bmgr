@@ -24,8 +24,9 @@ leaving the RGB panel uninitialized.
 
 ## Flash size
 
-The tested board booted with ESP-IDF 6.1 after changing the image
-flash size from 16 MB to **8 MB**. The [board defaults](sdkconfig.defaults.board)
+On 29 Dec 2026, devtool booted with ESP-IDF 6.1 after changing the image
+flash size from 16 MB to **8 MB**. See [BOOT button](#boot-button) for the GPIO0 limitation.
+The [board defaults](sdkconfig.defaults.board)
 set `CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y`.
 
 If startup reports that the detected flash is smaller than the image header,
